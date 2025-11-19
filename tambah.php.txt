@@ -1,0 +1,33 @@
+<?php
+$conn = new mysqli("localhost", "root", "password", "baju_store");
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $nama = $_POST['nama'];
+    $deskripsi = $_POST['deskripsi'];
+    $harga = $_POST['harga'];
+    $gambar = $_POST['gambar'];
+    $stok = $_POST['stok'];
+    $conn->query("INSERT INTO produk (nama, deskripsi, harga, gambar, stok) VALUES ('$nama', '$deskripsi', '$harga', '$gambar', '$stok')");
+    header("Location: index.php");
+}
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tambah Produk</title>
+    <style> body { font-family: Arial; padding: 20px; } form { max-width: 400px; margin: auto; } input, textarea { width: 100%; padding: 10px; margin: 10px 0; } button { background: #ff69b4; color: white; padding: 10px; border: none; width: 100%; } </style>
+</head>
+<body>
+    <h1>Tambah Produk Baju</h1>
+    <form method="POST">
+        <input type="text" name="nama" placeholder="Nama Baju" required>
+        <textarea name="deskripsi" placeholder="Deskripsi"></textarea>
+        <input type="number" name="harga" placeholder="Harga" step="0.01" required>
+        <input type="text" name="gambar" placeholder="URL Gambar">
+        <input type="number" name="stok" placeholder="Stok" required>
+        <button type="submit">Tambah</button>
+    </form>
+    <a href="index.php">Kembali</a>
+</body>
+</html>
+<?php $conn->close(); ?>

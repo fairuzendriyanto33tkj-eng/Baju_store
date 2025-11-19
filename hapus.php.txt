@@ -1,0 +1,7 @@
+<?php
+$conn = new mysqli("localhost", "root", "password", "baju_store");
+$id = $_GET['id'];
+$conn->query("DELETE FROM produk WHERE id=$id");
+header("Location: index.php");
+$conn->close();
+?>

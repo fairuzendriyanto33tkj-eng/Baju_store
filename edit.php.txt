@@ -1,0 +1,37 @@
+<?php
+$conn = new mysqli("localhost", "root", "password", "baju_store");
+$id = $_GET['id'];
+$result = $conn->query("SELECT * FROM produk WHERE id=$id");
+$row = $result->fetch_assoc();
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $nama = $_POST['nama'];
+    $deskripsi = $_POST['deskripsi'];
+    $harga = $_POST['harga'];
+    $gambar = $_POST['gambar'];
+    $stok = $_POST['stok'];
+    $conn->query("UPDATE produk SET nama='$nama', deskripsi='$deskripsi', harga='$harga', gambar='$gambar', stok='$stok' WHERE id=$id");
+    header("Location: index.php");
+}
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Produk</title>
+    <style> body { font-family: Arial; padding: 20px; } form { max-width: 400px; margin: auto; } input, textarea { width: 100%; padding: 10px; margin: 10px 0; } button { background: #ff69b4; color: white; padding: 10px; border: none; width: 100%; } </style>
+</head>
+<body>
+    <h1>Edit Produk Baju</h1>
+    <form method="POST">
+        <input type="text" name="nama" value="<?php echo $row['nama']; ?>" required>
+        <textarea name="deskripsi"><?php echo $row['deskripsi']; ?></textarea>
+        <input type="number" name="harga" value="<?php echo $row['harga']; ?>" step="0.01" required>
+        <input type="text" name="gambar" value="<?php echo $row['gambar']; ?>">
+        <input type="number" name="stok" value="<?php echo $row['stok']; ?>" required>
+        <button type="submit">Update</button>
+    </form>
+    <a href="index.php">Kembali</a>
+</body>
+</html>
+<?php $conn->close(); ?>
